@@ -1,0 +1,28 @@
+---
+title: "Draft Quarto document"
+author: "Your Name"
+format: html
+---
+
+
+The sandbox.qmd one is where you will write in during the code-alongs and take notes (if you want)
+
+## Header 1
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+Can write normal text here.
+
+```{r}
+# Code chunk
+```
+ 
+
+
+ 
+ 

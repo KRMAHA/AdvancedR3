@@ -1,0 +1,22 @@
+---
+title: "Draft Quarto document"
+author: "Your Name"
+format: html
+---
+
+For the report.qmd file, this is what will be used within the pipeline as the final document we want our results to be in.
+
+## Header 1
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+Can write normal text here.
+
+```{r}
+# Code chunk
+```
