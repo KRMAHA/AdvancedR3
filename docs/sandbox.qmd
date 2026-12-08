@@ -14,12 +14,23 @@ The sandbox.qmd one is where you will write in during the code-alongs and take n
 #| include: false
 
 library(tidyverse)
+library(targets)
+tar_config_set(store = here::here("_targets"))
+cv_risk <- tar_read(cv_risk)
 ```
 
-Can write normal text here.
+## Making a table 
+```{r}
+cv_risk |>
+  select(where(is.numeric)) |>
+  pivot_longer(everything()) |>
+  group_by(name) |>
+  summarise(across(value, list(mean = mean, sd = sd)))
+```
+
 
 ```{r}
-# Code chunk - code form pree course task 
+# Code chunk - code form pree course task
 
 usethis::use_data_raw("cv-risk")
 cv_risk_path <- here::here("data", "cv-risk.csv")
