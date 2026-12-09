@@ -1,5 +1,3 @@
-## Making the code above into a function
-
 #' Title function for small data overview
 #'
 #' @param data
@@ -15,4 +13,3 @@ create_table_descriptive_stats <- function(data) {
     dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
 }
 
-create_table_descriptive_stats(targets::tar_read(cv_risk))
