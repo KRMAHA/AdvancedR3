@@ -16,6 +16,12 @@ create_table_descriptive_stats <- function(data) {
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 
 # Function for plot on counts on logical vars
+#' Title
+#'
+#' @param data
+#'
+#' @returns A plot object
+#'
 create_plot_counts <- function(data) {
   data |>
     dplyr::select(where(is.logical)) |>
