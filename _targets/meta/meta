@@ -4,8 +4,8 @@ cv_risk|stem|c1f3440bc25d07e7|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t207
 table_descriptive_stats|stem|ad34ad3ebd656740|ccf11ef3a393cfb8|0ba91e580b9d06e1|1291134815||t20796.3627486874s|s438b|438|rds|local|vector|||0.106||
 plot_count|stem|af69d4fc0cd5539d|e55826817b5e1902|ca73874d06140d02|-767963216||t20796.394944246s|s153814b|153814|rds|local|vector|||0.006||
 report|stem|270b35a8957dd334|0c6b6acd775884d7|2f95d49c4e31e1cd|787668912|docs/report.html*docs/report.qmd|t20796.4119078559s|s24443b|24443|file|local|vector|||3.306||
-model_results|stem|6a88d31b5ae83d1a|853756ae3c7528ef|016b10c0d496d611|-1523611067||t20796.5942995221s|s395b|395|rds|local|vector|||0.156||
+model_results|stem|65acb96de344e2c5|853756ae3c7528ef|967fc9b9db9ff601|-1523611067||t20796.6013129795s|s1475b|1475|rds|local|vector|||0.131||
 create_plot_counts|function|31887d8a023f727c
 fit_model|function|3a90a8dd17981578
 create_table_descriptive_stats|function|b88a4702570af37e
-fit_all_models|function|d0d31284941369cf
+fit_all_models|function|de5f6ed6a5707c3b
