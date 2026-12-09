@@ -71,5 +71,5 @@ fit_all_models <- function(data) {
     outcome_death ~ ascvd_pce_10y
   ) |>
     purrr::map(\(model) fit_model(data, model)) |>
-    prrr::list_rbind()
+    purrr::list_rbind()
 }
