@@ -2,6 +2,8 @@
 title: "Draft Quarto document"
 author: "Your Name"
 format: html
+editor_options: 
+  chunk_output_type: console
 ---
 
 
@@ -80,6 +82,25 @@ cv_risk |>
   ggplot(aes(x = value)) +
   geom_bar() +
   facet_wrap(vars(name))
+```
+
+
+## Buliding up one model 
+
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model)
+
+data <- cv_risk
+
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
 ```
 
 
