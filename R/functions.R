@@ -31,7 +31,7 @@ create_plot_counts <- function(data) {
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
 
-Title function for both model and data
+# Title function for both model and data
 #'
 #' @param data
 #'
@@ -57,4 +57,20 @@ fit_model <- function(data, model) {
     dplyr::mutate(
       model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
     )
+}
+
+
+#' Title: Fit all models to a given data frame
+#'
+#' @param data the data frame to fit the models to
+#'
+#' @returns A data frame with results form all models
+#'
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    prrr::list_rbind()
 }
