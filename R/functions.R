@@ -31,5 +31,30 @@ create_plot_counts <- function(data) {
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
 
-create_plot_counts(targets::tar_read(cv_risk))
+Title function for both model and data
+#'
+#' @param data
+#'
+#' @returns glm fitted model
+#'
+#' @examples
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
 
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(dplyr::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+    )
+}
