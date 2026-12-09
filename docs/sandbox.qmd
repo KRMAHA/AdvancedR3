@@ -32,7 +32,7 @@ cv_risk |>
 ```{r}
 #' Title function for small data overview
 #'
-#' @param data 
+#' @param data
 #'
 #' @returns A data.frame/tibble
 #'
@@ -72,7 +72,15 @@ gert::git_add(".")
 gert::git_commit("Download and save data")
 ```
  
-
+## plot of counts (copyed to functions)
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
+```
 
 
  
