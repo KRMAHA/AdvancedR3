@@ -61,7 +61,8 @@ list(
   ),
   tar_quarto(
     name = report,
-    path = "docs/report.qmd"
+    path = "docs/report.qmd",
+    quiet=FALSE
   ),
   tar_target(
     name = table_descriptive_stats,
